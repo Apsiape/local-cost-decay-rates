@@ -1,0 +1,135 @@
+\section{What one site misses about its environment}\label{bath}
+
+Use the material $H^\sharp$ of \eqref{sharp}. At each site let a binary loss $S_x(t)$ charge one unit for occupation when it is on. Average the pulse \emph{before} taking its logarithm. One can observe every change of $S_x$ at a given site and still miss the distinction in Figure~\ref{cornerfig}.
+
+\begin{mainthm}[Matched one-site histories]\label{environment}
+For rational $0<p\le2^{-16}$ there is a reversible four-state nearest-neighbor controller in product equilibrium on the plane. It mixes exponentially on bounded space-time windows. Its losses at each fixed time are independent fair bits. Compare with independent copies of its entire one-site path law. The two averaged exponents satisfy
+\[
+ F_{\rm loc}=G+g\equiv_T0',\qquad
+ F_{\rm ind}\ge G+5/8,\qquad F_{\rm ind}-F_{\rm loc}>3/8 .
+\]
+Both the controller gap $g$ and $F_{\rm ind}$ are uniformly computable from $p$.
+\end{mainthm}
+
+\subsection{The controller and its gap}
+
+Write $\rho=1/4$, $q=1-p$, $\kappa=1/2$ and $u=1/(2q)$. Prepare independent bits $O_x,Y_x$ of means $q,u$ respectively. Redraw $Y_x$ at rate $\kappa$. Attempt to redraw $O_x$ at rate $\rho$ and allow it only when
+\[
+                   c_x=O_{x-e_1}O_{x-e_2}=1,\qquad S_x=O_xY_x .
+\]
+Each redraw uses the original marginal, independently. This is the North-East model with reversed orientation \cite[\S\S2.3 and 6.4]{CMRT} and an auxiliary coin. Each constraint ignores the bit being redrawn, proving reversibility. In the comparison give each site an independent copy of the entire gate system, use its origin and add a private coin. Thus even the pair $(O_x,Y_x)$ has the same one-site path law. An individual noise history can have memory.
+
+Missing parents in finite regions are open. A chain of $m$ parent steps reaching one specified site in time $t$ requires ordered attempts. Counting paths bounds its probability by
+\begin{equation}\label{chain}
+                   h_m(t)=(2\rho t)^m/m!\le(3/8)^m\quad(m\ge4t,\ m\ge1).
+\end{equation}
+This gives graphical exhaustion of whole finite windows. Combining with the material event bound in Section~\ref{material} gives effective finite-time signals. In finite volumes let $B$ be minus the bath generator in stationary $L^2$, and $n_x^{\rm site}$ the material occupation projector at $x$. Conditioning on the bath gives the joint operator and pulse vector
+\[
+ K=H^\sharp_L+B+\sum_x n_x^{\rm site}S_x,\qquad o\otimes1 .
+\]
+Equivalently multiply each surviving material path by $\exp(-\int_0^T\sum_x n_x^{\rm site}(t)S_x(t)\,dt)$. This positive weight also gives monotone exhaustion in material boxes.
+
+Let $B_A=\rho\sum_{x\in A}E_x$ for gates alone in an open region $A$, where $E_x=c_x(I-\E_x)$ and $\E_x$ averages the one gate. The $E_x$ are projections. Opening in parent order gives irreducibility. Extending a test by ignoring new bits preserves variance and can only lower energy, since new constraints can only suppress old updates. Write $g_m$ for the open $m$-square gap and $g=\inf_m g_m$.
+
+\begin{lem}\label{bathgap}
+The infinite equilibrium gap for the gates and for the full controller is $g$, with
+\[
+ g_m-4\rho\sqrt p/m\le g\le g_m,\qquad 63/256\le g\le\rho q^2<1/4 .
+\]
+\end{lem}
+\begin{proof}
+Nonadjacent projections commute. At a parent and child the only incompatible factors are the centered projection at the parent and multiplication by its open indicator. Their unit directions have overlap $\sqrt p$. Hence $\norm{E_x E_y}\le\sqrt p$ and $E_x E_y+E_y E_x\ge-\sqrt p(E_x+E_y)$ by Cauchy--Schwarz.
+
+Put $M=\sum_{x\in A}E_x$. For each translated $m$-square $D$ restrict the sum to centers in $D$, retaining the original constraints, to obtain $M_D$. Fix the bits outside the centers. Scan in parent order, freezing a site at its present value whenever a parent is fixed closed. Mark the rest active. These decisions use only previously frozen values. Each class fixes exactly its frozen sites, every active assignment is possible and all external parents of active sites are open. The conditional weights are product weights. Each nontrivial class is therefore an open subset of the square with gap at least $g_m$. This proves $M_D^2\ge(g_m/\rho)M_D$ even for a completely frozen class.
+
+Each center occurs $m^2$ times, each adjacent pair $m(m-1)$ times. Other pair terms are positive and occur at most $m^2$ times. With four possible neighbors per site,
+\[
+             (g_m/\rho)m^2M\le\sum_D M_D^2\le m^2 M^2+4m\sqrt p\,M .
+\]
+Take positive eigenvalues and exhaust $A$. The one-site square gives the lower bound and a centered single gate in equilibrium gives the upper bound $\rho q^2$. Contraction at gap $g$ passes to cylinders by \eqref{chain} applied to equilibrium correlations at time $2t$, then by density. Extended finite trials give the converse. The independent coins have gap $\kappa>g$.
+\end{proof}
+
+For two stationary time windows separated by $v$, condition on their facing endpoints. The covariance of bounded readings is at most $e^{-gv}$ times the product of standard deviations. For spatial separation $d$ put $m=\lfloor d/3\rfloor$. If total time span is at most $m/4$, restrict the windows to disjoint neighborhoods of radius $m$ from the earlier start. These are independent and the error is exponentially small by \eqref{chain}. Otherwise the temporal gap is at least $m/4$ minus the two fixed durations. This proves the asserted equilibrium mixing.
+
+\subsection{The time cost of keeping a rectangle closed}
+
+For a rectangle of area $V$ with southwest corner $a$, only $a$ can open first. Its ancestors evolve autonomously, independently of the initial rectangle. Thinning to redraws of 1 gives the persistence probability
+\begin{equation}\label{persist}
+ p^V w(T),\qquad w(T)=\E\exp\left(-\rho q\int_0^T c_a(t)\,dt\right).
+\end{equation}
+The function $w$ is the same for every rectangle. In Figure~\ref{cornerfig} the probabilities that all fifteen gates start and stay closed through $T$ are $p^{15}w(T)$ on the left and $p^{15}w(T)^{15}$ on the right.
+
+\begin{lem}\label{corner}
+The limit of $-T^{-1}\log w(T)$ is $g$.
+\end{lem}
+\begin{proof}
+Kill on leaving the closed event in a finite open region. On vectors supported on this event the squared mean is at most $p^V$ times the squared norm, so the compression costs at least $g(1-p^V)$. Pass to infinite volume at fixed time and divide by $p^V$. Varying $V$ now gives $w(T)\le e^{-gT}$.
+
+For the reverse bound take an open $m$-square with northeast corner $a$ and let $U$ omit that corner. We claim
+\[
+                         g_m=\min(B_U+\rho c_a).
+\]
+Order sites with parents first and group nonconstant centered products by their last site $x$. Each group reduces the generator. Later terms vanish, earlier ones act on the earlier variables, and the term at $x$ contributes $\rho c_x$. Dropping all earlier terms outside the strict ancestors gives a lower bound attained by ignoring those other bits. The ancestors and $x$ form a smaller rectangle. Translate its endpoint to $a$ and extend the test to the full square. Extra parents can only decrease the energy, including the corner potential. Thus the last corner group attains the least bottom.
+
+The exponent for waiting for a legal refresh attempt is the gap for this all-parent constraint \cite[Chleboun, Faggionato and Martinelli, Thm.~A.1 and Rem.~A.2]{CFM}. See also \cite[\S3.2]{Chleboun} for killing at a legal ring. The finite corner identity above uses $\rho c_a$. In \eqref{persist} the corner starts closed and a legal redraw opens it only with probability $q$, so the killing rate is $\rho q c_a$. The rectangle estimate and the trial below show that this thinning preserves the exponent here.
+
+Extend a nonnegative normalized minimizer $f_m$ by constants to any larger ancestor region. Absolute values decrease the refresh form. The energy under $B'=B_{\rm ancestors}+\rho q c_a$ is at most $g_m$. Positivity and Jensen's inequality give
+\[
+ \ip1{e^{-TB'}1}\ge \norm{f_m}_\infty^{-2}\ip{f_m}{e^{-TB'}f_m}
+                   \ge \norm{f_m}_\infty^{-2}e^{-Tg_m}.
+\]
+The left side tends to $w(T)$ by \eqref{chain}. The prefactor is fixed. Send $T$ and then $m$ to infinity.
+\end{proof}
+
+For a material configuration of count $n$, the total instantaneous loss $M$ has stationary law $\operatorname{Bin}(n,1/2)$. Set $\delta=1/(2n)$. Weighted Cauchy--Schwarz gives
+\[
+ |\E f|^2\le\E[(M+\delta)|f|^2]\E[(M+\delta)^{-1}],
+ \qquad \E[(M+\delta)^{-1}]\le 1+2n2^{-n}\le2 .
+\]
+Thus $M+\delta\ge gP$ for projection $P$ onto bath constants. Together with $B\ge g(I-P)$ and \eqref{sharp} this gives $K\ge G+g$ on arbitrary correlated vectors. No other loss history can improve the rate. Conversely the part of the return confined to a closed source square gives
+\[
+          C_{\rm loc}(T)\ge p^{L^2}w(T)\ip o{e^{-TH^\sharp_L}o}.
+\]
+Take time to infinity before $L$. Lemma~\ref{corner} and \eqref{travel} prove $F_{\rm loc}=G+g$. The computable gap in Lemma~\ref{bathgap} preserves the degree.
+
+\subsection{Independent histories with memory}
+
+Use an open $m$-square ending at each gate readout. Write $\lambda_{L,m}$ for the joint minimum, $F_L=\inf_m\lambda_{L,m}$ and $F_*=\inf_L F_L$. Enlarging either region weakly decreases the minimum by extension with material vacuum or stationary constants.
+
+\paragraph{Each copy pays.}
+In one copy write $P$ for the gate constant projection, $Q=I-P$, and $n$ for the site's occupation projection. The coin generator is $B_Y=\kappa(I-\E_Y)$. On $P$ an occupied site sees $B_Y+qY$. Its bottom $\beta$ is the smaller root of
+$z^2-(q+1/2)z+1/4=0$ by trace and determinant. Substitution gives $19/100<\beta<1/5$. The cross term of $nOY$ on $u+v$, $u=Pu$, $v=Qv$, is bounded in magnitude by $64p\norm{nu}^2+\norm v^2/64$, since the gate cross block has norm $\sqrt{pq}$. The gate gap leaves $59/256$ on $Q$. After including the coin, the occupied cost is at least $\beta-64p>3/16=:a_0$. The copies are independent, so
+\begin{equation}\label{ind}
+                  K_{\rm ind}\ge G+(2N)^{-1}+a_0N\ge G+5/8 .
+\end{equation}
+Indeed $1/(2n)+3n/16$ is minimized over positive integers at $n=2$. Since $g<1/4$, this gives the strict separation once we identify the measured minimum.
+
+\paragraph{Visibility.}
+The finite signals are bounded by $e^{-TF_*}$. For the other direction fix a nonnegative normalized minimizing vector $f$ at $L,m$ and extend it by constants in deeper baths. Its energy stays at most $\lambda_{L,m}$. The propagated source after one unit dominates
+\[
+                  b_L=e^{-L^2}\min_{z\ne\Omega}(e^{-H^\sharp_L})_{z,o}>0
+\]
+pointwise, independently of depth, since extra loss never exceeds $L^2$. By positivity at both ends and Jensen in the middle, the larger-bath return is at least $(b_L/\norm f_\infty)^2e^{-(T-2)\lambda_{L,m}}$. Exhaust the baths at fixed time. Removing material confinement can only increase the path sum. Taking $T$ to infinity and then the infimum over fixed trials proves $F_{\rm ind}=F_*$.
+
+\paragraph{Two effective cutoffs.}
+Pad a larger trial with vacuum and independent stationary clocks. Apply \eqref{cut} to material terms only, with $r,J$ for $H^\sharp$. The cut operator preserves which squares are nonempty. One such square costs at least $F_L$, the rest have nonnegative energy. Using controller-vector norms in the row estimate, \eqref{ind} and the source bound $J+1$ gives
+\[
+                    0\le F_L-F_*\le 4rJ(J+1)/(a_0 L).
+\]
+We still have to control the hidden part of each copy.
+
+Freeze all other sizes and write $K_m=A+B_m+O_{\rm root}\, nY$. Here $A$ contains the selected coin generator but no other dependence on that coin, and $B_m$ is the selected gate generator. Put $a=\min A$, $\lambda_m=\min K_m$. A minimizing background without that coin, a constant gate and the ground vector of $B_Y+qY$ give $0\le\lambda_m-a\le\beta$. By the gate gap a normalized minimizing $\psi$ has $\norm{P\psi}^2\ge1-\beta/(63/256)>1/6$. On the common background space the spectral theorem, retaining this one ground projection, yields
+\[
+ \tfrac16e^{-(\lambda_m-a)t}\le
+ \norm{U_m(t)}\le e^{-(\lambda_m-a)t},\qquad U_m(t)=P e^{-t(K_m-aI)}P .
+\]
+By the product formula this operator averages the ordered evolution with instantaneous cost $A-aI+O_{\rm root}(s)nY\ge0$ over stationary gate paths. Every path gives a contraction. Couple with depth $M>m$ using the common bits and attempts in the smaller square. Hence $\norm{U_m-U_M}\le2h_m(t)$ by \eqref{chain}. For integer $t\ge1$ take $m=4t$. Then $2h_m(t)\le e^{-t/5}\le e^{-(\lambda_m-a)t}$. Thus
+\[
+ \tfrac16 e^{-(\lambda_M-a)t}\le\norm{U_M}\le\norm{U_m}+2h_m(t)\le2e^{-(\lambda_m-a)t}.
+\]
+It follows that $\lambda_m-\lambda_M\le\log(12)/t<3/t$ uniformly in the background. Enlarge one copy at a time to obtain
+\[
+          0\le\lambda_{L,4t}-F_{\rm ind}
+                  \le 4rJ(J+1)/(a_0 L)+3L^2/t .
+\]
+Choose $L$ first and then $t$. The finite minimum is computable after symmetric conjugation by square roots of the product weights. This proves Theorem~\ref{environment}.

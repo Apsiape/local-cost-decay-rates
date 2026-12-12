@@ -1,0 +1,40 @@
+\section{A four-ion test of the loss assumption}\label{ions}
+
+The cost per site has a finite consequence. Move a pulse that recruits more occupied sites from just after a wait to just before it. If loss acts separately at each site, the order changes which sizes survive. We propose a population experiment on four trapped $^{40}\mathrm{Ca}^+$ ions. All numbers below are design predictions.
+
+Count a dark ion shelved in $3D_{5/2}$ as occupied. Donald et al.\ \cite[Figs.~2--4 and Table~I]{Donald} found decay consistent with independent losses in two- and three-ion strings. Burrell et al.\ \cite[Fig.~3]{Burrell} demonstrated four-ion imaging and random shelving. Here a change of mask during the dwell is the outcome to record.
+
+Start from four bright ions, apply a random shelving pulse and take an image. Retain trials with exactly one dark ion, the seed. In the early arm apply a second pulse before the dwell, image again and require that the seed remains. In the late arm wait with just the seed and score before the second pulse. In both arms compare the full dark-site masks immediately before and after the dwell. Equal masks indicate no departure if accidental reshelving is negligible. Check that assumption with bright controls, repeated frames and measurements of dark-state preparation and readout errors. Keep clear commands in the denominator and blind the image decoder to them.
+
+Randomize pulse order and three exposures in balanced blocks. Let $q$ denote single-ion survival in 100 ms. Independent constant hazard $\gamma$ gives survival $e^{-\gamma kT}$ for $k$ ions held for time $T$. A randomized whole-string clear acts once, regardless of $k$. The table assumes that every clear command returns all shelved ions to the bright state. With $q=e^{-0.100/1.168}$ from the single-ion planning lifetime in \cite[p.~3]{Donald}, the predictions are
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Exposure & Quiet probability & One ion & Three ions\\
+\midrule
+800 ms natural & $q^{8k}$ & 0.5041 & 0.1281\\
+100 ms natural & $q^k$ & 0.9179 & 0.7735\\
+100 ms with clear probability 0.45 & $0.55q^k$ & 0.5049 & 0.4254\\
+\bottomrule
+\end{tabular}
+\end{center}
+The short natural dwell separates the time change from the shared intervention. Estimate $q$ from late singletons and test whether one value explains the early size classes.
+
+For example, plan 36,000 blocks of six attempts. Use only pre-dwell labels to select the first 2,800 eligible early triples per exposure. If each pulse shelves each bright ion independently with probability $0.46$, the probabilities of one seed and two subsequent recruits are $4(0.46)(0.54)^3$ and $3(0.46)^2(0.54)$, respectively. Allowing for seed survival $e^{-0.020/1.168}$ over 20~ms gives about 3,515 eligible triples per exposure.
+
+A missed quota or unresolved return to the shelf leaves the comparison inconclusive. The long dwell and randomized clear nearly match one endpoint probability. Their durations and full histories differ. This experiment tests the loss assumption over four sites. It cannot establish noncomputability.
+
+\section{Open questions}\label{open}
+\paragraph{Unrestricted reversible spins.}
+In the setting of Corollary~\ref{spin}, with the restriction on $\mathbb E_\pi w/\min w$ removed, can the normalized connected one-spin autocorrelation have a noncomputable exponent? A counterexample needs $R>3G$, $G\ge2\min w$ and $\E_\pi w>6\min w$. With three groups, two can meet while the third remains arbitrarily far away. The compactness argument in Appendix~\ref{groups} then loses its control of all relative displacements.
+
+\paragraph{A classical local reading.}
+Can a reversible classical realization of the plane material give the hard exponent by an unconditional one-site reading? The classical return in Section~\ref{material} checks the entire configuration. The one-bit process of Section~\ref{direction} uses directionality.
+
+\paragraph{Where does the cost fail in nature?}
+For a measured relaxation mode, can controlled loss or multi-site persistence separate a cost per site from a cost paid jointly by a whole region? A candidate must connect the occupied degrees of freedom to the actual detector. A one-site noise record alone cannot settle that question.
+
+\section*{How this work was done}\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The arguments use finite matrix bounds, explicit local transition rules and analytic continuation of the detector's spectral integral. The material and spin constructions specify their local tables by finite algorithms. The calcium probabilities are evaluations of the stated survival model. The experiment is proposed and no new observations enter the results.

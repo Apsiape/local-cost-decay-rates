@@ -1,0 +1,113 @@
+\section{A gap read by a one-site pulse}\label{material}
+
+A large rectangle can pay once at its corner. Its interior then provides room for a computation at no further cost. We use the bottom edge as a one-dimensional track. A moving wall reads the outcome of the computation, and a local excitation can reach the track from the vacuum background.
+
+\begin{mainthm}[One fixed material and a range of rates]\label{pulse}
+There is a rational translation-invariant finite-range positive-term model on $\Z^2$ with $1\le G\le17/16$ of degree $0'$. A one-site preparation and measurement in real dissipative time give a contrast $0<C_s(t)\le e^{-(1+s)t}$ with $R_s(t)\downarrow G(s)$ and computable finite readings for computable $s,t\ge0$ (the log rate uses $t>0$). Varying the table realizes every right-c.e.\ value in $[1,1+1/64]$ at zero field, uniformly from an index of a program generating decreasing rational approximations.
+\end{mainthm}
+
+\subsection{An energy that determines infinitely many bits}
+
+For a fixed effective enumeration of blank-input machines put $v_i=0$ if machine $i$ halts and $v_i=1$ otherwise, $i\ge1$. This sequence enters a comparison operator only. On the half-line starting at zero let $A_v$ have form
+\[
+ Q_v(z)=\sum_{i\ge0}|\tau z_i-z_{i+1}|^2+\sum_{i\ge1}v_i|z_i|^2,
+ \qquad \tau=1/4,\quad \lambda(v)=\inf A_v .
+\]
+The zero-site test gives $\lambda=\lambda(v)\le1/16$. Each compressed tail starting at $i\ge1$ costs at least $(1-\tau)^2=9/16$ by the row bound. Let $y_i$ be its first diagonal resolvent entry at $\lambda$. Then $0<y_i\le2$ and
+\begin{equation}\label{green}
+ y_1=1-16\lambda,\qquad
+ y_i^{-1}=17/16+v_i-\lambda-y_{i+1}/16 .
+\end{equation}
+Indeed the tail is invertible after the shift, so singularity at the bottom forces the scalar Schur complement to vanish. The residual $y_i^{-1}-17/16+\lambda$ lies in $[-1/8,0]$ or $[7/8,1]$. Comparing with $1/2$ recovers the bit and then the next resolvent. Conversely, dovetail finite rational Rayleigh trials, starting the potentials at 1 and lowering each upon a halt. Running upper minima converge to $\lambda$ since each fixed trial eventually sees all its true halts. A halting oracle decides the enumerable strict upper cut. This proves the degree in both directions.
+
+\subsection{A finite prescription for the interactions}
+
+The alphabet contains a vacancy, a mobile symbol $h$ and tiles with finitely many tracks. A charge is a diagonal projector times its cost. A move of strength $c$ between patterns $a,b$ adds the positive outer square $c(|a\rangle-|b\rangle)(\langle a|-\langle b|)$. Conditions on spectator tracks mean a sum over all matching patterns. Translate every rule everywhere. Charge 4 for each $h$ and 4 for each failed tile test. Ignore syntax tests on patches containing $h$. Every failure has at least one tile.
+
+\begin{enumerate}
+\item \emph{Shape.} Mark columns first, interior or last, and rows bottom, interior or top. A first column has a vacancy on the left and tile on the right, a last column the reverse, and an interior column two tiles. Require the vertical analogues. Horizontal neighbors agree on row flags, vertical neighbors on column flags. Rows continue vertically as a whole with aligned ends, so every finite connected tile component is a filled rectangle of width $W$ and height $Z$, both at least two.
+\item \emph{Evidence.} Require a bottom word of bits, a single delimiter and blank padding by endpoint and adjacent tests. A 1 claims a halt at its position. The initial tape copies the word, delimiter and padding site by site, all work tracks blank, with exactly the initial machine head at the left endpoint. This head is part of a tile and distinct from $h$.
+
+Successive rows store configurations of a fixed deterministic one-sided tape verifier. It simulates the claimed machines in order until each halts, then accepts and stays still. A triple below determines the new symbol and optional head state at its center, with end sentinels. Reject an off-tape move. The program never uses the physical right end to infer acceptance. Forbid a nonaccepting head on the top row. Induction gives exactly one head per row. Thus only true lists pass, and any finite true list fits with enough tape and time.
+\item \emph{Wall.} A separate bottom track has symbols $\mathsf L,\mathsf R$ in that order, enforced by forbidding $\mathsf R\mathsf L$. Use virtual $\mathsf L$ on the left and $\mathsf R$ on the right. The wall position $i$ counts the $\mathsf L$'s. At a site with neighbors $\mathsf L,\mathsf R$ flip the symbol at strength $1/4$, charging an additional $3/4$ on the $\mathsf L$ side. Charge $13/16$ at bottom left and $1/4$ for a last-column $\mathsf L$. At the last $\mathsf L$, locally recognized by its successor, charge $w_i=0$ for a halt claim and 1 otherwise, including padding and delimiter.
+\item \emph{Access.} On each nearest-neighbor pair join all distinct pair patterns each containing $h$ by unit moves. For each headless violation pattern allow a unit move replacing a fixed offending tile by $h$. Also allow this replacement on a bottom last-column $\mathsf L$. Include all reverses. End flags select sentinels and missing required neighbors disable a move.
+\end{enumerate}
+
+All matrices are rational and kill the local vacuum. Omit the access moves for a lower bound. Legal headless backgrounds reduce the remaining operator since wall flips preserve syntax in both directions. Other nonempty configurations cost at least 4. The forward diagonal is $1/4$, the backward diagonal 1, and the terminal charge replaces the missing forward diagonal. Since $13/16+1/4=1+\tau^2$, a legal rectangle contributes exactly
+\[
+                         I+(A_w)_{[0,W]},\qquad z_{W+1}=0 .
+\]
+It costs at least $1+\lambda(v)$ by $w_i\ge v_i$ and zero extension. Rectangles add as operators. Restoring positive access moves preserves the bound. Conversely choose any finite trial through $m$, claim the true halts through $m$ and fit a verifying rectangle with $W>m$. The trial has zero amplitude at the only legal exit, so pays nothing for access. This proves $G=1+\lambda(v)$.
+
+On any accepted rectangle the wall at zero costs $17/16$. For $s\ge0$ the vacuum attains energy density zero. For $s<0$ the density is bounded below by $s$. Repeat accepted $W\times Z$ rectangles with the wall at zero and fixed vacuum corridors of width $c$ larger than the interaction range. The trial density $(17/16+sWZ)/((W+c)(Z+c))$ tends to $s$ as both sides grow. Thus the bulk ground energy per site is $\min(0,s)$.
+
+\paragraph{A variant for the bath.}
+Add independent wall tracks on the bottom and left edges, read rightward and upward. Use the same syntax with unit flips and unit terminal charges only. Access still uses the original wall. On a track of length $k$ the form $\sum_{j=0}^k|z_j-z_{j+1}|^2$ with $z_{k+1}=0$ costs at least $(k+1)^{-2}$ per unit mass by telescoping and Cauchy--Schwarz, and the constant unit trial costs $(k+1)^{-1}$. The two lower bounds add to at least $1/(2WZ)$, while the upper costs vanish upon enlargement. Bad configurations and multiple rectangles already cost at least $4$ and $2G$, respectively. Thus on the nonempty space the modified material satisfies
+\begin{equation}\label{sharp}
+                     H^\sharp\ge G I+(2N)^{-1},\qquad \inf H^\sharp=G .
+\end{equation}
+
+\subsection{The local detector and its accuracy}\label{accuracy}
+
+Write $o$ for a single $h$ at the origin and $H_s=H+sN$. For each local outer square $\alpha|u\rangle\langle u|$ on $B$ use the jump $L=\sqrt{2\alpha}|0_B\rangle\langle u|$ in the dissipator $L\rho L^\dagger-\{L^\dagger L,\rho\}/2$. Prepare $(\Omega\pm o)/\sqrt2$ in separate runs. Measure $|0\rangle\langle h|+|h\rangle\langle0|$ at the origin and take half the difference of the means. Only $|o\rangle\langle\Omega|$ and its adjoint remain in the input difference. The feeding term vanishes and the anticommutator evolves the ket by $-H_s$ or the bra by its adjoint. The vacuum pairing with the observable selects exactly $o$. Hence
+\begin{equation}\label{contrast}
+                       C_s(t)=\ip o{e^{-tH_s}o}.
+\end{equation}
+This is an unconditional local contrast. The full dissipative generator may have other rates.
+
+Project each local jump onto the vacuum exterior of the box. The compressed rank-one terms give exactly the finite coherence generator. Locality \cite[Thm.~2]{BK} makes changes of these boundary terms immaterial to the fixed-time origin reading in the infinite-volume limit.
+
+Classically, run the symmetric moves and kill at each diagonal charge. The same number is the probability of surviving and returning to the entire original configuration. With row bound $J_s$ including the field, total event rate is at most $J_s N$ and each move adds at most $b$ sites. Stopped at event $k$, the mean count through $t$ is at most $e^{bJ_s t}$ by integration of its differential inequality. The probability of reaching $k$ events is at most $J_st e^{bJ_st}/k$ by the expected stopped event count. The first $k$ moves stay within radius $kr$. This proves nonexplosion and effective finite-time approximation. Compression kills exits and thus gives the increasing return limit.
+
+In a source cube of volume $V=L^2$, the mobile symbol can visit a spanning tree and finish at a prescribed target $h$, setting each other letter on its last departure. An unchanged pair needs no move. A bad headless target can first convert an offending tile inside the cube, even for a test using exterior vacuum. A legal target can slide a wall to its end and convert there. Reverse these steps after writing the configuration. This connects every nonempty state to $o$ in at most $m=4V$ moves, also for $H^\sharp$.
+
+Each specified path has probability at least $p_L=e^{-J_s V}4^{-m}/m!$ in one time unit by integration over ordered move times. Insert a unit interval at each end and sum the middle kernel, whose entry sum dominates its norm. For $T\ge2$,
+\begin{equation}\label{travel}
+ e^{-TG(s)}\ge C_s(T)\ge C_{s,L}(T)\ge p_L^2 e^{-(T-2)G_L(s)} .
+\end{equation}
+Take time to infinity first, then grow the box. This recovers the positive heat-kernel limit \cite[Thm.~2.2]{KLVW}, with an explicit access cost. Equation \eqref{lap} gives monotonicity and $H_s\ge1+s$ off the vacuum gives the envelope.
+
+For $s>0$ the overshoot of either log rate is at most $K_s/L^2+2\log(1/p_L)/T$ by Theorem~\ref{cost}. For error $\epsilon$ make these terms smaller than $\epsilon/3$ in order. The no-event path gives $c=e^{-J_sT}$ as a lower bound. Estimate each mean to $u=\min(c/2,cT\epsilon/6)$ with at least $2u^{-2}\log(4/\delta)$ independent shots per preparation. Hoeffding's inequality for $[-1,1]$ readings and a union bound give simultaneous coverage $1-\delta$ or better. Clip the contrast below at $c/2$. The log error divided by $T$ is then at most $2u/(cT)$ on that event. At zero field any computable schedule achieving arbitrary accuracy for the hard pulse would compute $G$.
+
+\subsection{Varying the rate by a program}
+
+To finish Theorem~\ref{pulse}, allow potentials $0,1/64,\ldots,1$. First every $e\in[0,1/48]$ is a half-line bottom. Start $y_1=1-16e\in[2/3,1]$. Given $y_i$ in that interval, put $z=1/y_i-17/16+e$. The intervals $[v-1/16,v-1/24]$ for the allowed digits cover $[-1/16,11/24]$, which contains $z$. Choose a covering digit and put $y_{i+1}=16(v-z)$. This stays in $[2/3,1]$. The true tail resolvents at $e$ lie in $[0,2]$. On that interval the backward maps $y\mapsto(17/16+v-e-y/16)^{-1}$ are self-maps with derivative at most $1/4$. Iterating from arbitrarily far away identifies the constructed values with the true ones. The Schur complement at site zero vanishes and the shifted tail is strictly positive, as required.
+
+Given a program with $\alpha_j\downarrow\alpha\in[0,1/64]$, clip its rational outputs to that interval. The new verifier accepts a nonempty word $w$ of potentials if at some stage
+\[
+                         \lambda(w0^\infty)>\alpha_j .
+\]
+At $e=\alpha_j$ solve $y=(17/16-e-y/16)^{-1}$ for the root in $[0,2]$. Subtract $eI$ on the finite prefix including site zero and subtract $y/16$ at the last diagonal. Strict positivity of the leading minors is the required test, decidable by algebraic arithmetic. Padding and delimiter now mean zero. Every accepted compression costs at least $1+\alpha$.
+
+Choose $\alpha<c<e<1/48$ and a potential realizing $e$. At $c$ its scalar Schur complement is strictly positive. Replacing the tail beyond $m$ by zeros changes $y_1$ by at most $2(1/4)^m$, so sufficiently long prefixes pass once $\alpha_j<c$. Include a finite trial as close to $e$ as desired and put the exit beyond its support. Sending $e$ down to $\alpha$ proves equality, including both endpoints.
+
+The program is part of the finite verifier. To see why value queries alone do not suffice, run a proposed table-producing algorithm on the constant sequence $\alpha_j=1/128$. Once it outputs a finite table, keep the sequence through the largest queried index and set all later values to zero. The same table would have to realize two different rates.
+
+Conversely, computability of the integer-time contrasts in \S\ref{accuracy} and monotonicity in \eqref{lap} give a decreasing rational upper approximation by taking running minima of upper estimates for $R_0(n)$ with errors tending to zero.
+
+\subsection{Which conclusions survive disorder?}
+
+\begin{prop}[Static disorder]\label{disorder}
+Independently multiply every translated zero-field positive term by 1 or 2 with equal probabilities, once for the whole experiment. Almost surely, simultaneously for all $s\ge0$, the gap and the pulse exponent equal the clean $G(s)$. The averaged contrast also has this exponent and is computable at computable finite times and fields.
+\end{prop}
+\begin{proof}
+The form only increases. For each $L$, infinitely many disjoint enlarged cubes give independent chances that every term meeting the inner cube has multiplier 1. Almost surely such a cube exists for every $L$. A translated trial there has exactly its clean energy. Access from the source in a larger box has a fixed positive weight at either end of the time interval. This proves the pathwise exponent by \eqref{travel}. For the average, a clean source cube gives the lower bound in \eqref{travel} times $2^{-m_L}$, where $m_L$ counts terms meeting it. With $2J_s$ the event bound leaves finitely many multipliers to query or average at each precision.
+\end{proof}
+
+This recovers the rare-region mechanism familiar from Griffiths physics \cite{Griffiths,Vojta}. Here the probability of preparation disappears on division of its logarithm by time. Even an arbitrarily small uniform positive computable cost changes the computational conclusion.
+
+\begin{prop}[A deadline for escape]\label{deadline}
+For the degree-$0'$ example, given $B$ and rational $0<\delta<1$, one can compute a time after which the conditional probability of $N\le B$ stays below $\delta$, given no jump since preparation of $o$. This also holds for the annealed law, with disorder sampled before conditioning; no deadline is claimed for a frozen sample.
+\end{prop}
+\begin{proof}
+The usual no-jump evolution \cite{PK} gives $\phi_t=e^{-tH}o/\sqrt{C_0(2t)}$. By symmetry its squared coordinates give the midpoint law of the classical surviving return at $2t$. Its energy $E_t=-(\log C_0)'(2t)$ is at most $R_0(2t)$ by convexity. Dovetail strict comparisons for integers $M\ge\max(B,b,1)$, $t_0\ge1$ and rational $\gamma$ satisfying
+\[
+        G(M^{-2})-2/M-R_0(2t_0)>\gamma>2A/(M\delta).
+\]
+Failure for every triple, on sending $t_0$ to infinity, would give $G(M^{-2})-G\le(2+2A/\delta)/M$ and compute $G$. With the cutoff of \eqref{comm}, $F(t)=\norm{u\phi_t}^2$ satisfies
+\[
+ F'=-2\operatorname{Re}\ip{u^2\phi_t}{H\phi_t}+2E_t F
+ \le -2\gamma F+2A/M \qquad(t\ge t_0).
+\]
+Thus any integer larger than $t_0+\log(2/\delta)/(2\gamma)$ suffices. For disorder take the direct integral of the unnormalized vectors, using their common lower energy bounds and a doubled row bound. Its squared norm is the averaged $C_0(2t)$, which weights the samples correctly.
+\end{proof}

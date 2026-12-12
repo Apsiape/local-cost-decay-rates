@@ -1,0 +1,77 @@
+\section{Why a local cost matters}\label{intro}
+
+Suppose a pulse has faded below the noise floor. We may know exactly how long to wait for that to happen and still be unable to give its decay constant to three more decimal places. For instance, a signal
+\[
+             (1-u)e^{-2t}+u e^{-t}
+\]
+has rate 1 for every $0<u\le1$. With $u$ small, a fit can give 2 over a very long interval. An infinite sample offers infinitely many candidates for a smaller rate with a smaller weight.
+
+For computably specified local dynamics and preparations, locality can give an effective finite-region approximation to a bounded local experiment \cite[Thm.~2]{BK}. A positive gap explains why the signal fades. What explains why nature so often looks computable even when we ask for the rate itself? We propose a test. Count how many sites a surviving excitation must keep active. If every site contributes a fixed minimum cost, a finite box can determine the gap to arbitrary accuracy in the selfadjoint setting below. Even a little weight at bounded count along a minimizing sequence suffices for individual computability. Distances between the sites may be arbitrarily large.
+
+The test requires care about what survives. In a reversible spin system the sites to count are the factors of a correlation. In a bath one must count the independent costs of keeping a region quiet. Figure~\ref{cornerfig} illustrates how a local measurement of the noise can miss this distinction.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.81cm,y=.68cm,font=\small]
+\foreach \x/\captiontext in {0/{Local gates},8.4/{Independent histories}}{
+\begin{scope}[shift={(\x,0)}]
+\node[font=\small\bfseries] at (2,3.05) {\captiontext};
+\foreach \i in {0,...,4} \foreach \j in {0,...,2} {
+\ifdim\x pt<1pt
+  \ifnum\i>0 \draw[sea!60,->,thick] (\i-.77,\j)--(\i-.27,\j);\fi
+  \ifnum\j>0 \draw[sea!60,->,thick] (\i,\j-.73)--(\i,\j-.29);\fi
+  \fill[sea] (\i,\j) circle (3.25pt);
+\else
+  \draw[rust,thick] (\i,\j) circle (5.4pt);
+  \fill[rust] (\i,\j) circle (2.2pt);
+\fi
+}
+\end{scope}}
+\fill[white] (0,0) circle (6pt);
+\draw[rust,thick] (0,0) circle (5.4pt);
+\fill[rust] (0,0) circle (2.2pt);
+\foreach \a/\b in {-1.05/0,0/-1.1}
+\draw[rust,->,thick,shorten >=9pt] (\a,\b)--(0,0);
+\node at (2,-1.65) {One possible first opening};
+\node at (10.4,-1.65) {Fifteen possible first openings};
+\end{tikzpicture}
+\caption{All fifteen gates start closed. A local gate needs two open parents, to its west and south. Arrows show dependencies within the rectangle and the two external inputs at its exposed corner. On the right each gate has its own copy of its parents' history. Each ring marks a possible first opening, conditional on the exterior history allowing it.}\label{cornerfig}
+\end{figure}
+
+For a positive normalized contrast $C(t)$ write $R(t)=-t^{-1}\log C(t)$ and $R=\lim_{t\to\infty}R(t)$ when the limit exists. We recall the standard spectral-measure formula. For a unit vector $f$ and a selfadjoint $H\ge0$,
+\begin{equation}\label{lap}
+ C(t)=\ip f{e^{-tH}f}=\int e^{-tu}\,d\mu_f(u),
+ \qquad R(t)\downarrow R=\inf\supp\mu_f .
+\end{equation}
+Indeed $\log C$ is convex and vanishes at zero. Every interval $[R,R+\epsilon]$ has positive mass, giving the lower estimate on $C$ needed for the limit. A single detector can be orthogonal to all modes near the gap $G$. We distinguish the gap, the bottom in a set of configurations, and the edge $R$ seen by the detector.
+
+A real is \emph{computable} if a program returns a rational within $2^{-k}$ on input $k$. An individual program may contain finitely many constants specific to the system. A uniform result supplies an algorithm from the stated data. A right-c.e.\ real has a computable decreasing rational approximation, allowing ties, and a left-c.e.\ real an increasing one. Degree $0'$ means that access to the number at arbitrary precision and a halting oracle compute one another. We study achievable precision, without a running time guarantee.
+
+\clearpage
+\begin{table}[ht]
+\centering\small
+\caption{What the measurement can certify. A cost is a positive lower bound proportional to the number of occupied sites.}\label{landscape}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.466\linewidth}>{\raggedright\arraybackslash}p{.292\linewidth}@{}}
+\toprule
+Quantity & Sufficient condition or obstruction & Conclusion\\
+\midrule
+Excitation gap & Selfadjoint, supplied cost & Box error $K/L^2$\\
+One-site pulse & Large rectangles share a cost & Halting degree possible\\
+Average pulse & Same noise path law per site & Spatial coupling can change computability\\
+Selfadjoint probe & Probe edge equals the bottom of a coordinate sector with a positive cost, or global cost and $R\le 3G$ for a computable centered local probe. & Individual computability\\
+Directed return & Cost with at most 20 sites & Halting degree possible\\
+Finite menu & Noncomputable monotone limits & Common failure blocks\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Relation to previous results.}
+Cubitt, P\'erez-Garc\'ia and Wolf \cite[Thm.~3]{CPW} and Bausch et al.\ \cite[Thm.~1]{Bausch} prove undecidability across families of lattice Hamiltonians. Xu et al.\ \cite[pp.~3--4]{Xu} give upper certificates and undecidability results for the bulk gap. On corner-fixed open cubes, gap undecidability also survives spatially varying Hermitian errors on $3\times3\times3$ blocks below a fixed fraction of the interaction strength, held fixed across inputs and sizes \cite[Thm.~I]{DM}, whereas the per-site cost used here is absent from that construction. Here we ask for the value of a positive gap for one fixed interaction and prescribed state. Inverse-square scales already occur in frustration-free gap criteria \cite[Thm.~3]{GM} and critical finite-size bounds, with logarithmic corrections in the general setting of \cite[Thm.~1.4]{LL}. Our estimate controls the additive error in a vacuum compression and permits local terms of either sign. Error control for spectra and spectral measures of infinite operators is classified by the Solvability Complexity Index hierarchy \cite{BCHNS,CH,C}. Here a per-site cost supplies such a bound for the gap.
+
+Uncomputable asymptotic rates have precedents. Hochman and Meyerovitch \cite[Thm.~1.1]{HM} characterize the entropies of multidimensional shifts of finite type by right enumerability. Bodart and Osin \cite[Lemma~1.2 and Remark~1.3]{BO} exhibit a failure of computability for random-walk spectral radii on finitely presented groups. Here a finite table encodes the long-time decay of a specified local signal.
+
+In the computably specified pulse and spin constructions, the finite-time signals are computable at computable times and fields. For static disorder this assertion concerns the disorder average. A reading in a particular frozen sample can instead be computed relative to the sample's multipliers.
+
+\paragraph{Reading guide.}
+Sections~\ref{size}--\ref{material} give the size argument and pulse. Readers interested in noise can take the probe inequality \eqref{sharp} directly to Section~\ref{bath}. Sections~\ref{detectors} and~\ref{direction} compare reversible and directed readings. The proof for signed probes is in Appendix~\ref{groups}. Section~\ref{forecast} needs only the definitions of computability. Section~\ref{ions} gives a finite experimental test.

@@ -1,0 +1,72 @@
+\section{The size of what survives}\label{size}
+
+On $\Z^d$ choose a computable orthonormal basis of a finite spin space with a distinguished vacuum label $0$. Work in $\ell^2$ of finite changes $x$ of the constant vacuum $\Omega$, with $n_x=|\supp x|$ and $N$ multiplication by $n_x$. Use all translates of finitely many computable Hermitian matrices $h_\nu$ on patches $B_\nu$. Each kills its local vacuum on both sides. Assume their sum $H$ is nonnegative on finite vectors. All minima below exclude $\Omega$. Write
+\[
+ G(s)=\inf(H+sN),\qquad G=G(0),\qquad
+ G_L(s)=\min P_L(H+sN)P_L\big|_{\operatorname{ran}P_L},
+\]
+where $s\ge0$ and $P_L$ retains nonempty configurations inside a cube of side $L$. This compression keeps boundary diagonals. Write $G_L=G_L(0)$.
+
+\begin{mainthm}[Cost and escape]\label{cost}
+Given a rational $a>0$ with $H\ge aN$, one can compute $K$ with $0\le G_L-G\le K/L^2$. The power is sharp for these compressions. Without assuming a cost, if $G$ is noncomputable, every normalized minimizing sequence off the vacuum satisfies $\Pr(N\le B)\to0$ for each fixed $B$.
+\end{mainthm}
+
+\begin{proof}
+Choose positive integer bounds $b,r$ for patch cardinality and sup-norm diameter, and a computable integer
+\[
+ J\ge\max\left(1,\sum_\nu |B_\nu|\max_i\sum_j |(h_\nu)_{ij}|\right).
+\]
+A contributing term touches occupied support before and after its move. Thus
+\begin{equation}\label{row}
+ \sum_y|H_{xy}|\le Jn_x,\qquad |n_x-n_y|\le b,\quad
+ d_{\rm H}(\supp x,\supp y)\le r\quad(H_{xy}\ne0),
+\end{equation}
+where $d_{\rm H}$ is Hausdorff distance. The row and column bounds give norm at most $J(m+b)$ from counts through $m$ to counts through $m+b$. Iteration bounds powers by products of successive linear factors. Finite vectors are analytic, hence an operator core by Nelson's theorem \cite{Nelson}. In particular finite tests exhaust the form infimum. A one-site test gives $G_L\le J$.
+
+\paragraph{Paying for separated pieces.}
+Shift a grid of $\ell$-cubes uniformly modulo $\ell$ and sum the vacuum compressions to individual cubes, extended by the identity on other factors. Call the result $T$. Every nonempty cube costs at least $G_\ell$. A term changes only when cut, with probability at most $dr/\ell$. For a fixed row, each contributing piece of that term contains a distinct occupied site. Its row sum is at most the original local maximum. Counting both old and new terms, using symmetry and $2|uv|\le |u|^2+|v|^2$, gives
+\begin{equation}\label{cut}
+ |\E\av T-\av H|\le (2drJ/\ell)\av N .
+\end{equation}
+Brackets denote forms, possibly on unnormalized vectors. If the largest coordinate span $D(x)$ is at least $\ell$, every grid sees two or more occupied cubes. Hence on vectors supported there, for $\ell\le L$,
+\[
+ (1+2drJ/(a\ell))\av H\ge 2G_L\norm{\psi}^2 .
+\]
+For $\ell\ge 2drJ/a$ this already pays $G_L$ in full.
+
+\paragraph{A smooth window for small spans.}
+For real multiplication functions $\chi_i$ with $\sum_i\chi_i^2=1$, the IMS localization identity gives
+\begin{equation}\label{ims}
+ \sum_i\ip{\chi_i\psi}{H\chi_i\psi}-\av H
+ =-\tfrac12\sum_{x,y}\overline{\psi_x} H_{xy}\psi_y
+                \norm{\chi(x)-\chi(y)}^2 .
+\end{equation}
+Set $\ell=\lfloor L/4\rfloor$. Let $\theta$ increase linearly from $0$ to $\pi/2$ on $[\ell,2\ell]$, constant outside. For the vector of coordinate minima $m(x)$ use
+\[
+ \chi(x)=\big(\sin\theta(D(x)),\ \cos\theta(D(x))U(m(x))\big).
+\]
+Take the unit vector $u(j)=\sqrt{2/(\ell+1)}\sin(\pi j/(\ell+1))$ on $1\le j\le\ell$, extended by zero. Form $U(m)$ as the tensor product of its translates by $m_i$. The squared one-step difference is $2-2\cos(\pi/(\ell+1))$. On an edge each minimum moves by at most $r$ and the span changes by at most $2r$. Telescope the shifts and use $1-\prod a_i\le\sum(1-a_i)$ for overlaps in $[0,1]$. Including the angle gives squared difference at most $(d+1)\pi^2r^2/\ell^2$.
+
+The sine component pays by separation. In each remaining component the minima range over $\ell$ sites per coordinate and the spans are below $2\ell$. A single translated $L$-cube contains all its supports. Each piece therefore pays $G_L$ per unit mass. Equations \eqref{row} and \eqref{ims}, followed by $a\av N\le\av H$ and $G\le J$, give
+\[
+ G_L-G\le 5(d+1)r^2J^2/(a\ell^2).
+\]
+Take $L_0=4\lceil 2drJ/a\rceil$ and $K=\max\{JL_0^2,320(d+1)r^2J^2/a\}$ using $\ell\ge L/8$ for $L\ge L_0$. Finite Hermitian minima are computable by approximation in norm. In particular $G(s)$ is computable at any computable $s>0$ by increasing $J$ and using a positive rational lower bound for $s$.
+
+On a binary chain add to $N$ the translates of the outer square of $|10\rangle-|01\rangle$. Counts at least two cost at least 2. The one-particle band starts at 1 and the Dirichlet sine mode in a box costs $1+2-2\cos(\pi/(L+1))$. Thus $L^2(G_L-G)\to\pi^2$.
+
+\paragraph{Removing the cost.}
+Now assume only $H\ge0$. For integer $M\ge\max(B,b,1)$ use a cosine cutoff $u(N)$ and its sine complement with angle rising from $0$ to $\pi/2$ on $[M,2M]$. Only rows through $2M+b\le3M$ contribute to \eqref{ims}, with squared difference at most $\pi^2 b^2/(4M^2)$. For unit vectors the error is at most $A/M$, $A=4Jb^2$. The same expansion with $(u_x-u_y)^2$ bounds
+\begin{equation}\label{comm}
+ \left|\operatorname{Re}\ip{u^2\psi}{H\psi}-\ip{u\psi}{Hu\psi}\right|\le A/M .
+\end{equation}
+The cutoff and the difference of its complement from the identity have bounded count support, so form approximation suffices. For energy $G+\epsilon$, the cosine piece costs at least $G(s)-2Ms$ per unit mass, the other at least $G$. It follows that
+\begin{equation}\label{escape}
+ [G(s)-G-2Ms]_+\Pr_\psi(N\le B)\le\epsilon+A/M .
+\end{equation}
+If a rational fraction $p>0$ remains along a subsequence, first let $\epsilon\to0$ at fixed $M$, taking $s=M^{-2}$. Then
+$0\le G(M^{-2})-G\le(2+A/p)/M$.
+The two constants $B,p$ would suffice to compute $G$, a contradiction.
+\end{proof}
+
+A field rewarding occupation has a related consequence. If $G$ is noncomputable, every $s<0$ gives some finite trial of negative energy for $H+sN$. Otherwise a smaller rational cost would suffice in Theorem~\ref{cost}. Repeat the trial periodically with vacuum corridors wider than $r$. No term meets two trials, so the bulk energy density falls strictly below the vacuum value. A positive gap by itself does not give stability against this perturbation.

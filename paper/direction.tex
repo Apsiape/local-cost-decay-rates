@@ -1,0 +1,127 @@
+\section{A directed chain remembers distances}\label{direction}
+
+Write $A$ for minus the backward generator and $K(t)=e^{-tA}$. The cost now means $\operatorname{Re}\ip f{Af}\ge a\av N_f$, with $\av N_f=\ip f{Nf}$. In a product character expansion, $N$ counts the sites in a term of the observable. A bound on this count leaves room for unbounded memory between the marks.
+
+\begin{mainthm}[A directed one-bit reading]\label{directed}
+There is a stationary nearest-neighbor process on the line with finitely many bits per site, rational rates, fair independent bits at equilibrium and cost $a=1$, for which the normalized connected autocorrelation $C(t)=\mathbb E[(-1)^{X(0)}(-1)^{X(t)}]$ of one physical bit $X$ has an exponent of degree $0'$. Its finite readings are computable at computable times. Every character reached from this bit occupies at most 20 sites, and at most four during the trips determining the rate. Symmetrizing the updates makes the exponent computable.
+\end{mainthm}
+
+\subsection{From a transition of characters to a physical clock}
+
+Use a finite register of fair bits for a moving head and $k=19$ marker bits per site. The sign characters are $\chi_b(x)=(-1)^{b\cdot x}$ with binary dot product. A nonzero head label represents a head and a nonzero marker label represents a mark. For a list of nonzero label transfers $a\to b$ of positive weights summing to less than one on a block of $m$ bits, use the physical update
+\begin{equation}\label{walsh}
+              Q(x,y)=2^{-m}\left(1+\sum_{a\to b}w_{ab}\chi_b(x)\chi_a(y)\right).
+\end{equation}
+It is strictly positive and doubly stochastic. Summing over $y$ gives $Q\chi_a=\sum_b w_{ab}\chi_b$ for $a\ne0$, and $Q1=1$. A clock of rate $c$ contributes $c(I-Q)$. Every nonempty block restriction pays the diagonal even when no transfer is allowed. This is the inverse Walsh transform applied to a finite transfer list.
+
+Put $P=k+5$, $\delta=2^{-12}$, $h=1/4$, $\ell=1/8$. Use the following clocks at all translates.
+\begin{itemize}
+\item Refresh the head register and each separate marker bit at rate 1 each. Toggle the low physical head bit at rate $P/2$, charging $P$ on odd head labels.
+\item At rate 1 on each bond update the two head registers only by \eqref{walsh}. Move an even travel label into the empty neighboring head register, leaving zero behind. Labels $R_+,R_-$ move right and left at weight $h$ each, and $L_-,L_+$ move left and right at weight $\ell$ each. These weights sum to $3/4$.
+\item At rate $\delta$ on each bond use \eqref{walsh} on both complete sites for control. Each label designates one side to inspect and requires an empty neighboring head register. If there are $S$ control and travel labels in total, use $\gamma=1/(4S\,2^{2k})$ per transfer. There are at most $S\,2^{2k}$ input patterns and two outputs each. All labels except travel are odd, and the source $s=1$ is the low bit at the origin. Take enough head bits for these finitely many labels.
+\end{itemize}
+Every stochastic update contracts stationary $L^2$ by Jensen. Refreshment alone gives the claimed cost on finite vectors. The ordered-chain argument gives the stationary infinite process. For completeness the finite span is a generator core. Absolute row and column bounds linear in count give a common positive Taylor radius on finite vectors by iteration as in \eqref{row}. If $g$ annihilates the range of $\lambda+A$ there, $\lambda>0$, the series gives $\ip g{K(t)f}=e^{\lambda t}\ip gf$ near zero. Contraction bounds the Taylor remainders at later times with the same radius, extending the identity. Boundedness forces $g=0$. Density of the range and the bounded shifted resolvent give the core assertion. Lower semicontinuity extends the cost.
+
+\subsection{The finite control}
+
+Fix an effective enumeration of machines with a universal simulator. Set $b_{i,n}=1$ if machine $i$ halts on blank input within $n$ steps and zero otherwise. Define
+\[
+ \alpha_n=\tfrac14+\sum_{i=1}^n4^{-(i+1)}b_{i,n}\uparrow\alpha,\qquad
+ d_+=4^{n+1}\alpha_n,\qquad d_-=4^{n+1}-d_+ .
+\]
+The tail after each base-four place is at most one third of that place, so strict comparisons recover every halting bit from $\alpha$. The reverse computation has a geometric tail.
+
+Create one mark on every track at the source, keeping one as an anchor. Other tracks hold counters by distance from the anchor, left for $d_-$ and right for the rest. Increment a stage counter to 1 and then choose repeatedly between incrementing and proceeding. Compute the above two integers, both at least 4, and clear every work counter. To specify a finite implementation, a fixed tape program takes unary $n$, performs the bounded simulations, starts accumulators $(u,v)$ at $(1,4)$ and replaces them by $(4u+b_{i,n},4v)$ for each $i$. It emits $(d_+,d_-)=(u,v-u)$ by unit increments on their designated tracks.
+
+This program fits within the track bound without any restriction on time. Two stack counters encode the tape on either side of the scanned symbol using nonzero digits in a fixed base, nearest digit first at the low end. A third scratch counter implements a pop by subtracting full base groups, storing the quotient in scratch and the residue in finite control, then transferring back. Empty means blank. Push transfers with a fixed multiplier, adds the digit and transfers back. The scanned symbol is in the control. Load unary input by consuming the stage counter, and clear stacks by decrement loops. Thus the anchor, stage, two outputs and three work counters suffice. Unused marks stay at the anchor and pay the same refresh cost.
+
+Each instruction starts with the head at the anchor. For an increment walk outward to the mark, move it one step farther and return from its old site. For a decrement test zero at the anchor, otherwise walk until the next site holds the mark, bring it back one step and return. Return states walk inward to the anchor before dispatch. Searches inspect the outward bond and returns the inward bond. At zero distance a label change uses the same designated bond. Other tracks are copied. Initialization, choices, turns and erasure can use the right bond, testing marks at the head. Distinct intermediate labels separate any stationary self steps. These rules on local masks, with no other transfers, specify a finite table.
+
+At the anchor with outputs ready, either clear both counters by decrements, erase all marks and restore $s$, or launch a lap
+\[
+ 0\xrightarrow{R_+}d_+\xrightarrow{R_-}0
+   \xrightarrow{L_-}-d_-\xrightarrow{L_+}0 .
+\]
+At each indicated target the control clock can turn at its unique mark or restore the gate at the end. Motion may overshoot. It then continues forever in that direction with no possible turn. Thus every returning lap follows this itinerary and leaves all marks unchanged. One head and at most one mark per track give at most 20 sites, and on a lap only the head and three marked positions occur.
+
+\subsection{Summing the returns}
+
+Use source-first indices for paths, $T_{ij}$ for transfer strengths, and $D_i$ for diagonal costs. With $U_i$ the number of bonds incident to occupied sites,
+\[
+ D_i=1+\#\{\text{marks}\}+P\1_{\rm odd}+2+\delta U_i,\qquad
+ D_*=k+1+2+8\delta .
+\]
+Every odd diagonal exceeds $D_*+1$. During travel $6\le U_i\le8$. In the reachable graph rates and branching are bounded, with $D_i-\sum_j T_{ij}\ge N(i)$. Uniformize at an integer above all diagonals, using holding and killing for the remaining weights. A Poisson tail and finite path enumeration compute $C(t)=K_{ss}(t)$, with $e^{-D_s t}\le C(t)\le e^{-t}$. Concatenation gives $C(t+u)\ge C(t)C(u)$. Splitting into fixed intervals and a bounded remainder yields $R=\inf_{t>0} R(t)$ and the same limit on integers.
+
+For $x<\inf_iD_i$, integrate nonnegative path weights interval by interval, including the last wait,
+\begin{equation}\label{bias}
+ \int_0^\infty e^{xt} C(t)\,dt
+   =\frac1{D_s-x}\sum_{\pi:s\to s}\prod_{i\to j\text{ in }\pi}\frac{T_{ij}}{D_i-x}.
+\end{equation}
+The convergence boundary is $R$. Set $x=D_*-z$, initially with $z=h^\alpha\ell^{1-\alpha}=2^\alpha/8$. A lap including launch and all four turns has weight
+\[
+ B(z)(h/z)^{2d_+}(\ell/z)^{2d_-},\qquad
+ B(z)=\frac{(\delta\gamma)^5 z^{12}}
+ {(P+z-2\delta)(z-2\delta)^8(z-\delta)^8}.
+\]
+Each leg of length $d$ has one motion departure at bond count 6, two at 7 and $d-3$ at 8. Four turns add count 6 departures and the launch adds an odd departure at 6. This accounts for every denominator. Since $z-2\delta\ge z/2$,
+$0<B(z)\le\delta^5 2^{16} z^{-4}/P<\delta$.
+The remaining factor is $2^{2(d_++d_-)(\alpha_n-\alpha)}\le1$. Collapse complete laps to loops and discard overshoots. The outgoing weight at each remaining vertex is at most $2\delta\gamma+\delta<1/2$, so \eqref{bias} converges.
+
+For any sufficiently small increase of $x$, the new $z>2\delta$ is smaller. The logarithm of the bulk factor per motion step tends to $\log(h^\alpha\ell^{1-\alpha}/z)>0$. A single finite stage then has lap weight above one. Entry and cleanup have fixed positive weights, so repetition forces divergence. Therefore
+\[
+                         R=D_*-2^\alpha/8 .
+\]
+The computable inverse $\log_2(8(D_*-R))$ gives exact degree $0'$. Replacing each update by its average with its transpose preserves equilibrium, cost and the symmetric part. The character transfers are now symmetric and nonnegative. Theorem~\ref{sector} applies to the same bit, completing Theorem~\ref{directed}.
+
+\paragraph{Individual versus uniform computation.}
+The distinction in Theorem~\ref{sector} is necessary. Consider a different family of reversible updates built from \eqref{walsh}. Encode a deterministic blank-input tape machine by a head register and a tape-symbol register per site, with zero for blank. Work heads are odd, the unique halt label is even and nonzero, and the start is label 1. Each step on a scanned symbol selects exactly one bond, copies the neighboring symbol and writes and moves or updates the head. Use the right bond for stationary steps, and no step from halt. Before halting erase the tape. A visited-interval flag written on first entry lets the head find the left exterior and sweep right erasing until the first unmarked cell. All extra states are work heads.
+
+Use equal rational transfer weights of total at most $1/2$, symmetrize the update, and run it at rate $1/8$ per bond. Refresh both registers separately at rate 1 and toggle the low head bit at rate 2. The cost is at least $N$. On the one-head component the unsymmetrized steps form a partial function even on malformed tapes. Eventual arrival at a halt sink is equivalent at both ends of any edge, hence constant on the undirected component. For a nonhalting start, all heads pay the odd charge 4 and refresh cost 1, so the bottom is at least 5. A halt yields a blank-tape trial of diagonal at most $1+2/8$. Theorem~\ref{sector} identifies these bounds with bounds on the one-bit exponent. A uniform algorithm given a rational table, the bit and the cost would decide halting.
+
+\subsection{When a directed return is computable}
+
+A finite set of configurations controls positions as well as counts. The relevant statistic weights all returning paths by their contributions to the kernel, normalized by $C(t)$. We call this law the return bridge.
+
+\begin{thm}[Occupation of a finite set]\label{renew}
+Let $K$ be a nonnegative contraction semigroup on a countable $\ell^2$ space with finite holding costs $D_i$ and $K_{ii}(t)\ge e^{-D_i t}$. For every $i,j$ and $t\ge0$, assume that $K_{ij}(t)$ is the increasing limit of nonnegative finite-jump path sums on finite sets, killing exits and retaining the original diagonals $D_i$. For each relevant fixed vertex $v$ assume that $n\mapsto K_{vv}(n)$ is a computable sequence, with one procedure taking the integer time and precision. If a finite set $F$ satisfies
+\[
+       \limsup_{n\to\infty}\frac1n\E_{s,s;n}
+             \int_0^n\1_F(X_u)\,du>0,
+\]
+then the return exponent at $s$ is individually computable.
+\end{thm}
+\begin{proof}
+Concatenation gives existence as above. Choose $v\in F$ with mean fraction at least $2p>0$ on a subsequence, $p$ rational. It communicates with $s$ in both directions by paths of positive weight at time one, so their rates coincide by appending such paths. The sampled first-return decomposition is classical \cite{VJ}. For $a_j=K_{vv}(j)$ compute $f_j=a_j-\sum_{i=1}^{j-1}f_i a_{j-i}$. Below bias $R$ the full series converges and is geometric in the first-return series. Thus $\sum f_j e^{Rj}\le1$ by monotonicity. Define
+\[
+ \sum_{j=1}^m f_j e^{\beta_m j}=1,\qquad
+ b_m=\sum_{j=1}^m f_j e^{Rj}\le e^{R-\beta_m}.
+\]
+Here $\beta_m\ge R$ is computable by strict bracketing since $f_1>0$.
+
+Integrating offsets gives a $\theta\in[0,1]$ with mean at least $2pn$ visits at $\theta,\ldots,\theta+n-1$. Thus at least $pn$ visits occur with probability at least $p$. Prepend $v$ to $s$ in time $2-\theta$ and append $s$ to $v$ in time $1+\theta$. Their weight product is bounded below uniformly by the unit paths and holding at $s$. The visits are now interior integer visits on a return of length $N'=n+3$. At bias $R$ the selected mass is at least a constant times $p e^{Rn}C(n)$, with sublinear logarithm.
+
+Decompose into $j\ge pn$ sampled first returns. Penalize pieces longer than $m$ by $1/m$ and compensate at most $N'/m$ times. Dropping the length constraint bounds the mass above by
+$m^{N'/m}\sum_{pn\le j\le N'}(b_m+1/m)^j$.
+Comparing exponential rates gives $b_m+1/m\ge m^{-1/(mp)}$, also immediate for base at least one. Thus for large $m$
+\[
+             0\le\beta_m-R\le-\log\big(m^{-1/(mp)}-1/m\big)\to0 .
+\]
+The vertex, its sequence procedure and $p$ suffice at every precision.
+\end{proof}
+
+If $\operatorname{Re} A\ge aV$ on returning configurations for a nonnegative diagonal $V$, subtract $aV$ in finite compressions. The resulting contraction multiplies weights by $\exp(a\int V)$. Exhaustion and Jensen give
+\[
+ \frac1t\E_{s,s;t}\int_0^t V(X_u)\,du\le R(t)/a\le D_s/a .
+\]
+A finite sublevel $V\le2(D_s+1)/a$ there suffices. Given its $M$ communicating vertices and their sequence procedures, take $p=1/(8M)$ and the least of their $\beta_m$ for a uniform bound. In Theorem~\ref{directed} the occupied origin and bounded count still leave infinitely many configurations.
+
+\paragraph{Why the sequence hypothesis matters.}
+Choose noncomputable $r\in(1,2)$. There is a probability measure $\mu=\tfrac12\delta_r+w(x)\,dx$ with density part on $[3,4]$, $w\ge1/4$, for which all $\int x^k e^{-nx}\,d\mu$ with integers $k,n\ge0$ are rational. Enumerate these functions starting at 1. They are linearly independent by analytic continuation and successively removing the slowest exponential as $x\to\infty$. Start with $w=1/2$. At step $j\ge1$ subtract from the new function its Lebesgue $L^2[3,4]$ projection onto the earlier span. The continuous residual $g_j$ is nonzero. Add $c g_j$ to the density, preserving earlier moments and changing the new one by $c\norm{g_j}_2^2$. Choose the new moment rational with $\norm{c g_j}_\infty<2^{-j-2}$. Uniform convergence gives the measure.
+
+Represent multiplication by $x$ in its orthonormal polynomial basis starting at 1 with alternating leading signs. Polynomial density, degree and symmetry give a bounded positive tridiagonal operator with strictly negative neighbor entries. Its heat kernel has the required path expansion. Monic orthogonal polynomials have rational coefficients and rational squared norms by ordinary moments. Each integer diagonal reading is therefore individually rational. Yet at vertex zero,
+\[
+ \tfrac12e^{-rt}\le C(t)\le e^{-rt},\qquad
+       C(u)C(t-u)/C(t)\ge1/4\quad(0\le u\le t).
+\]
+The quotient is the bridge probability of being at zero. This abstract kernel satisfies the occupation condition with $R=r$. The individual rationals cannot be supplied as a computable sequence.

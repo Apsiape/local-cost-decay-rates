@@ -1,0 +1,141 @@
+\section{Proof of the two-group theorem}\label{groups}
+
+Normalize $f$. Suppose that $E=R<3G$ is noncomputable. Our aim is to continue the scalar resolvent of $f$ near this energy in each translation fiber. The full resolvent may meet continuous spectrum below $E$. The key is to compare equations on two separated groups and to move coincident zeros together. Eliminating large diameters in the two-copy problem leaves finitely many shapes. In the original problem, bounding the diameters of two pieces still allows unbounded separation. We recover that separation by Fourier coefficients after cancelling the terms acting on either isolated piece. For the geometry of analytic fibers see~\cite{NG}.
+
+\subsection{Separation and the fiber equations}
+
+By \eqref{cut}, if each configuration in a trial needs at least $j$ cubes of side $L$ for every offset, its energy per unit mass is at least
+\begin{equation}\label{jbound}
+                   B_j(L)=jG/(1+2drJ/(aL)).
+\end{equation}
+The estimate holds for two independent nonempty copies with cubes counted across both. Let $D$ be the diameter of a support in the sup norm and $W$ the least possible maximum diameter of its pieces in a partition into at most two nonempty pieces. Both change by at most $2r$ in a move, by assigning new points to nearby old points' pieces and reversing. On $D>L$ one has $j=2$, on $W>L$ one has $j=3$, and in two copies $\max(D_1,D_2)>L$ gives $j=3$.
+
+Write a configuration as its coordinate minimum $m$ and its shape translated to minimum zero. Transform $m$ with phase $e^{-ip\cdot m}$ on $\T^d$ with normalized Haar measure. Each move changes every minimum coordinate by at most $r$. The form bounds $aN\le H\le JN$ pass to every real fiber $H(p)$, first almost everywhere by direct integration and then on finite tests by continuity. The same holds for the translation-invariant restrictions above. The form domain is that of $N^{1/2}$ by the bounds and core argument in Section~\ref{size}. Define
+\[
+ A(p,z)=N^{-1/2}(H(p)-z)N^{-1/2}.
+\]
+This is a bounded operator, a finite trigonometric sum in $p$ and affine in $z$, holomorphic in norm. Indeed the absolute row and column bounds after normalization follow from \eqref{row} and the bounded count increment. Define $A_2(p,q,z)$ likewise using $H(q)\otimes I+I\otimes H(p-q)$ and the total count in the two copies.
+
+On a restriction with $B_j(L)>z>0$ the compressed pencil is at least $a(1-z/B_j(L))I$. Its inverse is analytic nearby. On one copy below $2G$, eliminate $D>L$ with $L$ large. Only finitely many shapes remain. Writing $F,U$ for the finite and eliminated sets, the Schur matrix is
+\[
+                         A_{FF}-A_{FU}A_{UU}^{-1}A_{UF}.
+\]
+Its determinant detects kernels. A kernel vector $u$ of $A$ gives an eigenvector $N^{-1/2}u$ by the form equation and representation theorem. When invertible, sandwiching $A^{-1}$ with $N^{-1/2}$ yields the usual resolvent. Nonreal energies exclude kernels, so below $2G$ each real fiber has locally only finitely many isolated eigenvalues of finite multiplicity.
+
+For $A_2$ near any real $(p,q,z)$ with $0<z<3G$ eliminate $\max(D_1,D_2)>L$. Again only finitely many shapes remain. The inverse is a holomorphic operator divided by a scalar determinant $g(p,q,z)$. At a real zero, $z$ is a sum of two fiber eigenvalues below $2G$ by the tensor spectral theorem, since each summand costs at least $G$.
+
+We need the determinant to be \emph{computably analytic} locally. By this we mean computable with all derivatives on smaller rational boxes, with holomorphic extension and bounds on slightly larger ones. Choose rational strict bounds on coercivity and the neighborhood. For a small positive rational $\gamma$, $I-\gamma A_{UU}$ is a strict contraction at the real center by the upper and lower bounds. It remains so with a rational contraction bound on a small complex box by the trigonometric formula. Neumann truncations of any needed entry involve finitely many moves, including possible zero weights. Geometric tails and Cauchy estimates on smaller boxes give the assertion. The choices can be finite constants even when the center is noncomputable.
+
+\subsection{Moving a multiple zero}
+
+\begin{lem}\label{motion}
+Suppose $(y_0,E)$ satisfies finitely many computably real analytic equations on an open box. If $E$ is noncomputable, there is a real analytic curve of solutions through the point with last coordinate $E+s$ for all sufficiently small real $s$.
+\end{lem}
+\begin{proof}
+Among \emph{all} computably analytic functions vanishing there, allowing smaller rational neighborhoods, choose a maximal independent list of gradients at the point. Their equations define a regular graph in suitable free coordinates. The graph is locally computably analytic. Indeed a rational approximation to the inverse of a nonsingular minor gives a contraction iteration for the dependent coordinates. On sufficiently small rational boxes it maps the closed dependent box into itself uniformly over the free coordinates, by continuity and strict contraction at the solution. Smaller complex polydiscs give the same argument and derivative bounds.
+
+Every computably analytic function vanishing at the point vanishes on the graph as a germ. Otherwise take its restriction's first nonzero derivative, of order $k>0$. A derivative of order $k-1$ then vanishes with nonzero differential in a free direction. Extend that derivative independently of the dependent coordinates. Its gradient enlarges the list, a contradiction. If the energy differential on the graph were zero, all free partial derivatives of the energy coordinate would vanish there and hence as germs by the same argument. The energy would be constant and computable by evaluation at rational free coordinates, also if there are no free variables. Thus energy is a local coordinate.
+\end{proof}
+
+\paragraph{The pair determinant cannot be flat in relative momentum.}
+Suppose $g(p_0,q,E)$ vanishes throughout an open $q$-box. Integrate $|g(p,q,z)|^2$ over a smaller closed rational box of positive volume. This is computably real analytic in real $p,z$ by the extension bounds and reflected conjugation. Lemma~\ref{motion} gives a curve $p(s),E+s$ along which the entire box still consists of zeros.
+
+For the second fiber choose a cutoff between $E-G$ and $2G$ missing its spectrum at one point. Shrink to keep it in a gap. Below it spectral projections are analytic by contour integration. Choose a point maximizing the number of distinct eigenvalues in this finite family and shrink again. Separated clusters cannot split there, so each eigenvalue is analytic by its cluster trace divided by its constant multiplicity. This works on an open set of second momenta including small changes in $s$.
+
+At fixed $q$ the first fiber has finitely many possible contributing eigenvalues. Along a sequence $s\to0$ one value $x$ and one second branch $y$ recur in $x+y(p(s)-q)=E+s$. Differentiating along this sequence yields
+\[
+                    \nabla y(p(0)-q)\cdot p'(0)=1 .
+\]
+Finitely many closed equality sets cover an open box, hence one contains an open set. Along a line of direction $p'(0)$ this gives an eigenvalue $y_0+t$ on an interval. It continues for decreasing $t$ while $0<y_0+t<2G$. At any proposed endpoint the local one-copy determinant restricted to the line vanishes identically by analytic uniqueness, even through a degeneracy. Continuing below $G$ contradicts the fiber bound.
+
+\paragraph{A contour identity.}
+At a real zero choose a rational direction $e$ in $q$ with first nonzero directional term of order $m\ge1$. On a small circle $|t|=\rho$, $g(p_0,q_0+te,E)$ is nonzero with just the order-$m$ zero inside. In a small product patch it still encloses $m$ roots counted with multiplicity. Apply Lemma~\ref{motion} to the real and imaginary parts of
+\[
+           g=\partial_e g=\cdots=\partial_e^{m-1}g=0 .
+\]
+Arbitrarily near the center there are points with $z<E$ where all $m$ roots coincide at $t=0$. At a regular point use a zero-free disc instead.
+
+Suppose $A_2 V=F$ on the real lower patch $z<E$, with $V,F$ locally analytic there and $F$ extending in relative momentum to a common strip containing the discs. Then
+\begin{equation}\label{circle}
+ V(p,q,z)=\frac1{2\pi i}\oint_{|t|=\rho}
+        A_2(p,q+te,z)^{-1}F(p,q+te,z)\,\frac{dt}{t}.
+\end{equation}
+At a lower center of coincidence, $V$ is holomorphic in some small disc at zero. Nearby all roots stay inside that smaller disc, where the equation removes every pole of the product. The rest of the larger disc is regular. Cauchy's formula gives \eqref{circle} on an open set, then real analytic uniqueness gives it on the connected lower patch. This needs no uniform width for $V$ as $z\uparrow E$.
+
+\subsection{An equation for the part seen by the probe}
+
+For every real $p$ the spectral measure of the fiber $f_p$ vanishes below $E$. Indeed continuous spectral tests supported below $E$ have zero averaged squared norm and this norm is continuous in $p$ by continuity of $H(p)^{-1}$. For $0<z<E$ divide by energy minus $z$ only on the spectral measure of $f_p$, and put
+\[
+ u=N^{1/2}(H(p)-z)^{-1}_{f_p}f_p,\qquad h_p=N^{-1/2}f_p,\qquad Au=h_p .
+\]
+We first show local joint analyticity with exponential decay in $D$ on this lower side. Set $B=A(p,0)$ and expand
+\[
+                 u=\sum_{n\ge0} z^n(B^{-1}N^{-1})^nB^{-1}h_p .
+\]
+For real $p$ the coefficient $N^{1/2}H(p)^{-n-1}f_p$ has norm at most $a^{-1/2} E^{-n-1/2}\norm{f_p}$. On a fixed small complex momentum strip its norm weighted by $e^{\delta D}$ is at most $CM^n$ for some $\delta>0$. Indeed conjugation changes $B$ by $O(\delta)$ by bounded row and column sums and changes in $D$ of at most $2r$, so its inverse stays bounded. First use truncated weights. Apply three-lines interpolation with momentum $p+i\zeta y$ and multiplier $e^{\delta\zeta\min(D,K)}$, $0\le\operatorname{Re}\zeta\le1$, for small real $y$. The bounds are uniform in real translates and $K$. For each $z<E$ choose $\theta>0$ small with $z E^{-(1-\theta)} M^\theta<1$. Removing the truncation gives geometric convergence on a smaller strip with weight $e^{\theta\delta D}$.
+
+Choose $L$ with $B_3(L)>E$ including the support shapes of $f$ in $W\le L$. Let $P$ project onto $W\le L$, $Q=I-P$. Elimination gives
+\begin{equation}\label{rec}
+        v=Pu,\qquad u=Tv,\qquad T=P-(QAQ|_Q)^{-1}QAP
+\end{equation}
+on the range of $P$, with the inverse embedded in $Q$. Near $(p_0,E)$ this is an analytic map into the space weighted by $e^{\delta W}$ for some fixed $\delta>0$, by the same conjugation argument using the bound on changes of $W$. The range of $P$ can be infinite. This weight controls each piece separately and permits arbitrarily large separation.
+
+\paragraph{Splitting the support.}
+Lift a labeled support to the sum of its ordered decompositions into two nonempty pieces $A',B'$ satisfying
+\begin{equation}\label{split}
+ \operatorname{dist}(A',B')>8\big(r+\max(D(A'),D(B'))\big).
+\end{equation}
+Call this map $J_2$. There is at most one unordered split, since joining points at distance less than $D/2$ recovers exactly its two classes. Distinct inputs have disjoint images. If $D>40(W+r)$ a minimizing partition for $W$ works. Its separation is at least $D-2W$. A move decreases this by at most $r$, increases a piece's diameter by at most $2r$, and leaves both nonempty. Thus the split persists for a move on either side of the comparison. Each local term sees the same vacuum surroundings, and count normalization agrees. Consequently, in position space,
+\[
+                        A_2J_2-J_2A
+\]
+vanishes on all input columns with $D>40(W+r)$. In any contributing output the displacement of the two minima is at most the input diameter plus $2r$. Absolute row and column sums are bounded by the normalized estimates and bounded multiplicity.
+
+At total momentum $p$, Fourier transform the relative coordinate using momenta $q,p-q$. For input minimum zero and ordered minima $a',b'$ write $l=a'-b'$. The phase is
+\[
+              e^{-i(q\cdot l+p\cdot b')},\qquad b'_j=\max(0,-l_j).
+\]
+Write $J_2(p,q)$ for this transformed lift. For real $p$ its target is $L^2$ in $q$. On the actual solution $V=J_2(p,q)u$ is locally analytic on the lower side by exponential diameter decay. The pair equation is
+\begin{equation}\label{compare}
+ A_2V=F(p,q,z;v)=J_2(p,q)h_p+(A_2J_2-J_2 A)(p,q,z)\,T(p,z)v .
+\end{equation}
+For arbitrary $v\in P\mathcal H$, where $\mathcal H$ is the shape space, the right side is analytic near $(p_0,E)$ on a common strip about all real $q$. Its linear part is compact into continuous pair-shape-valued functions on a smaller closed strip.
+
+To see this take the difference before extending the strip. Truncating its input to $D\le n$ gives finite rank. At $D=n$ surviving columns have $W\ge n/40-r$. Before transforming displacements the row and column estimates give a uniform norm bound for real momenta. Complex $p$ adds a factor at most $e^{C|\operatorname{Im} p|(n+2r)}$ from the second minimum. Cauchy--Schwarz over displacements costs at most $(2n+4r+1)^{d/2}e^{C|\operatorname{Im} q|(n+2r)}$. The weight from \eqref{rec} gives $C'e^{-\delta(n/40-r)}$. The product is summable on smaller strips. The first term in \eqref{compare} is a finite sum.
+
+\subsection{Recovering the original fiber}
+
+For each diagonal matrix $M$ with entries 0 or 1 put $k=q-Mp$. In the orthant $M_{jj}=\1_{l_j<0}$ one has $b'=-Ml$, so the phase becomes $e^{-ik\cdot l}$. This removes all dependence of the extraction phase on $p$. The change is a real torus translation for real $p$ and preserves computable analyticity and relative nonflatness.
+
+At $(p_0,E)$ cover the $k$-torus by patches of \eqref{circle} with $q=k+Mp$, taking circles inside the strip for \eqref{compare}. First take smaller patches whose closures lie inside the allowed ones, then a finite subcover and a common parameter neighborhood. The circle inverses are uniformly bounded there. Substitute \eqref{compare} for arbitrary $v$ on the right of \eqref{circle}. Use fixed disjoint measurable pieces of the cover to assemble the result in $L^2$ of the torus. This gives an analytic affine map of $v$ with compact linear part. For the actual lower solution the map gives $V$ by \eqref{circle}, since the substituted $v$ is locally analytic there.
+
+Take Fourier coefficients in $k$ for the designated orthant. Choose one ordering for each split shape in $P$ and read its displacement and two normalized shapes. These reconstruct the input uniquely, so the selection is bounded by Parseval. On the lower solution it recovers precisely the corresponding coordinates of $v$. The finitely many unsplit shapes in $P$ can be copied directly by finite rank. Summing over orthants gives a necessary equation
+\[
+                         (I-K(p,z))v=b(p,z)
+\]
+with $K$ compact and norm holomorphic and $b$ holomorphic. We need agreement only on the actual solution.
+
+Choose a finite coordinate projection $P_0$ in $P$ with $\norm{(I-P_0)K}<1/2$ at the center, keeping the norm below one nearby. The complementary rows give $v=v_*+Uc$ analytically, with $c=P_0v$, $P_0v_*=0$ and $P_0U=I$. Impose the original equation $AT(v_*+Uc)=h_p$. Choose a real $z_*<E$ in the neighborhood outside the countable point spectrum of $H(p_0)$. Then $A(p_0,z_*)$ is injective even in a continuum by the form equation. Since $PT=I$, the finite columns of $ATU$ are independent there. Select enough coordinate rows for a nonzero minor, which remains nonzero at $z_*$ for nearby real $p$. The selected rows agree with the actual scalar solution below $E$ where the minor is nonzero. We continue only that scalar integral. Cramer's rule and the pairing $\ip{h_p}{Tv}$ give a quotient
+\begin{equation}\label{quot}
+             \ip{f_p}{(H(p)-z)^{-1} f_p}=b_1(p,z)/d_1(p,z)
+\end{equation}
+with holomorphic numerator and denominator and $d_1(p_0,\cdot)$ nonzero as a germ. Use reflection to extend conjugate coefficients. Initially the equality is for the scalar spectral integral on a lower interval near $z_*$. Analytic uniqueness gives it throughout the upper half-disc for every nearby real $p$. This procedure excludes spurious solutions of the compact equation without requiring an inverse of the full pencil at $z_*$.
+
+\subsection{Visible mass forces an accuracy rule}
+
+Choose $p_0$ approached by momenta with visible mass arbitrarily near $E$, possible by compactness and averaging. Take a closed disc centered at $E$ in \eqref{quot} with no denominator zero at $p_0$ except possibly $E$, and none on its boundary. For nearby real $p$ the quotient is real on the real axis away from poles by reflection from below $E$. Stieltjes inversion, or integration of the Poisson kernel, leaves only real atoms in the interval, of mass minus the corresponding residue. Nonreal poles are removable by \eqref{quot} and reflection. Thus the total mass there is real analytic in $p$,
+\[
+                  M(p)=-\frac1{2\pi i}\oint_{\partial\mathrm{disc}}
+                                \frac{b_1(p,z)}{d_1(p,z)}\,dz .
+\]
+It cannot vanish as a germ by the choice of $p_0$. Hence $d_1(p_0,\cdot)$ has a zero at $E$ of finite order $h\ge1$. Every nearby denominator zero in the disc satisfies $|z-E|^h\le C|p-p_0|$ by the lower bound at $p_0$ and Lipschitz variation in $p$. The leading nonzero homogeneous Taylor polynomial of $M$ has some degree $j\ge0$. Nonnegativity gives a cone of positive solid angle on which $M(p)\ge c|p-p_0|^j$ locally. Integrate to radius $c'\epsilon^h$ with sufficiently small $c'$. Since there is no mass below $E$,
+\[
+                \mu_f([E,E+\epsilon])\ge c_0\epsilon^{h(d+j)}
+                            \qquad(0<\epsilon\le\epsilon_0).
+\]
+
+Fix a smaller positive rational cost bound and call it $a$. Take smaller rational $c_0,\epsilon_0>0$ and the integer $m=h(d+j)$ as finite constants. The readings at integers are computable as a sequence. On the full nonempty space $B_0=N^{-1/2}HN^{-1/2}$ has $\norm{I-B_0/J}\le1-a/J$, so the geometric series computes $H^{-1}=N^{-1/2} B_0^{-1}N^{-1/2}$ on finite vectors. Approximate $x\mapsto e^{-n/x}$, extended by zero at zero, on $[0,1/a]$ by Bernstein polynomials using its effective derivative bound. Positivity permits computing the logarithm. The mass estimate at $\epsilon=1/n\le\epsilon_0$ gives
+\[
+                   0\le R(n)-E\le(1-\log c_0+m\log n)/n .
+\]
+This computes $E$, a contradiction. At $R=3G$ apply Theorem~\ref{cost} directly.\hfill$\square$

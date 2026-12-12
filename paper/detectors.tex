@@ -1,0 +1,53 @@
+\section{Which rate does a reversible detector see?}\label{detectors}
+
+A detector can miss the gap for two quite different reasons. A configuration may be unreachable from the initial one, or contributions to a signed observable may cancel. The first problem admits a localization argument directly in the matrix graph.
+
+\begin{mainthm}[Coordinate sectors]\label{sector}
+In the setting of Section~\ref{size}, let $\mathcal C$ be a nonempty union of connected components of the nonzero off-diagonal graph off the vacuum. Write $D$ for the bottom on $\mathcal C$. If some normalized minimizing sequence $(\psi_j)$ there satisfies $\limsup_j\|\mathbf 1_{\{N\le B\}}\psi_j\|^2>0$ for some finite $B$, then $D$ is individually computable. A cost $H\ge aN$ on $\mathcal C$ suffices. With nonpositive off-diagonals a single basis probe sees the bottom of its component.
+\end{mainthm}
+\begin{proof}
+The cost implication follows by Markov's inequality. For the last assertion exhaust the component by finite connected sets containing the probe. Compressed heat kernels increase entrywise by the waiting-time expansion and converge by form exhaustion (minimize the shifted quadratic for resolvents, then approximate the semigroup by functions of the resolvent). The lowest finite mode is strictly positive. Any finite trial fits upon adjoining finitely many paths. Its energy therefore bounds the full exponent from above, and the spectral bound gives the reverse. This again recovers \cite[Thm.~2.2]{KLVW}.
+
+For the main assertion, finite vectors suffice by form approximation. Fix a subsequence retaining mass at $N\le B$, then one count and one ordered list of labels in lexicographic site order. Treat pairs of sites successively. If some exact difference has positive limsup of retained mass, fix it and pass to a subsequence keeping positive mass. Otherwise every bounded set of differences has mass tending to zero, even after further restrictions. Exact differences now define fixed finite clusters. For each fixed separation the mass on translates of these clusters separated by more than that distance is eventually at least a common rational $p_0>0$. There are only finitely many restrictions. Use these clusters and $p_0$ as finite advice.
+
+For $m\ge2$ put $\ell=m^3$, $q=(1+m^{-2})^{-1}$. Use as roots the above translates in $\mathcal C$ with mutual distances greater than $4r(\ell+2)$. Every graph ball of radius $\ell$ about such a root has the same principal matrix up to permutation. Indeed a cluster cannot disappear in a move by the two vacuum conditions. It stays within its $r\ell$ neighborhood, and translating the disjoint neighborhoods separately preserves all local sums, cancellations and diagonals. One can therefore compute the ball minimum $d_m$ using \emph{any} such placement, even outside the sector. A placement in the sector exists, so $d_m\ge D$. For computable entries, the zero flags of finitely many possible local off-diagonal sums are further finite advice. Every term contributing to a change lies within range of one changed site.
+
+With graph distance $\rho$ put $g_o(x)=q^{\rho(o,x)}\1_{\rho(o,x)\le\ell}$ for each actual root $o$ and $W=\sum_o g_o^2$. Within $\ell+1$ steps of a root, count is at most $M=B+b(\ell+1)$. Each root site must lie within $r(\ell+1)$ of some site present. With $u$ possible nonzero labels, the number of such roots is bounded by
+\[
+       P_\ell=(1+uM(2r(\ell+1)+1)^d)^B .
+\]
+Hence $W\le P_\ell$. Along an edge,
+$\sum_o(g_o(x)-g_o(y))^2\le m^{-4}W(x)+P_\ell q^{2\ell}$
+by relative change inside the cutoff and the last-layer value across it. The left side vanishes for $n_x>M$.
+
+For a retained vector write $w=\av W$, eventually at least $p_0$ at fixed $m$. The expansion in \eqref{ims}, now with sum of squares $W$, gives
+\[
+ d_m w\le\sum_o\ip{g_o\psi}{Hg_o\psi}
+ \le\operatorname{Re}\ip{W\psi}{H\psi}
+       +\tfrac12 JM(m^{-4}w+P_\ell q^{2\ell}).
+\]
+The first term on the right is $Dw+o(1)$ by form Cauchy--Schwarz for $H-D$ on $\mathcal C$. Indeed $W\psi$ stays in that sector and has bounded norm and count at fixed $m$. Thus
+\[
+             0\le d_m-D\le\tfrac12 JM(m^{-4}+P_\ell q^{2\ell}/p_0).
+\]
+This rational error tends to zero since $q^{2\ell}\le e^{-m}$. The algorithm never tests sector membership.
+\end{proof}
+
+A signed probe may generate a subspace that fails to contain its cutoffs. There is a second route when three widely separated groups would cost too much.
+
+\begin{mainthm}[Two groups]\label{twogroups}
+For the selfadjoint system of Section~\ref{size} with $H\ge aN$, $a>0$, let $f$ be a nonzero local vector orthogonal to the vacuum with computable coefficients. Its spectral edge $R$ is individually computable if $R\le3G$, with arbitrary signs and phases.
+\end{mainthm}
+
+Below $3G$ one must allow a continuum of pairs of distant groups, even if the probe misses most of it. Appendix~\ref{groups} shows that a putative noncomputable edge would force enough spectral weight near itself to give an accuracy rule. Equality follows directly from Theorem~\ref{cost}.
+
+\begin{cor}[One reversible spin]\label{spin}
+Consider homogeneous finite-range binary single-spin flips with strictly positive rational rates reversible for a product law $\pi$. Let $w$ be the sum of the two opposite rates with the exterior fixed. The normalized connected one-spin autocorrelation has computable exponent if $\E_\pi w\le6\min w$.
+\end{cor}
+\begin{proof}
+Detailed balance makes the rates $pw,(1-p)w$ for a common rational marginal $p$ of 1. Equivalently refresh from the marginal at rate $w$. In products of $\xi_x=(\sigma_x-p)/\sqrt{p(1-p)}$, the vacuum is the constant. Write $P_x$ for projection onto products containing $x$. The negative generator $H=\sum_x w_x P_x$ satisfies $H\ge(\min w)N$ since $w_x$ commutes with $P_x$. Bounded local Poisson attempts give the infinite process by the ordered-chain estimate with a finite branching constant in \eqref{chain}. Section~\ref{size} identifies its closure.
+
+The trial $\xi_0$ gives $G\le R\le\E_\pi w$. If $G<R$, the entire nonvacuum spectral space below $R$ misses every translated $\xi_x$. These span $N=1$ by binarity. Hence $G\ge2\min w$ and $R\le3G$. Apply Theorem~\ref{twogroups}.
+\end{proof}
+
+The optimum over all centered local probes has a simpler interpretation. For a normalized compressed minimizer $f_L$, Jensen's inequality gives $G\le-t^{-1}\log\ip{f_L}{e^{-tH}f_L}\le G_L$ at every positive time. For fair spins the refresh rate is twice the flip rate. A fast clock on a rare pattern can satisfy Corollary~\ref{spin} even with a large ratio of maximum to minimum.

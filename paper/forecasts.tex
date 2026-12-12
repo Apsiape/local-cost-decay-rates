@@ -1,0 +1,67 @@
+\section{Measuring and forecasting}\label{forecast}
+
+A longer observation of \eqref{contrast} improves its log rate. A numerical guess has no such obligation. We compare these two ways to answer a request for precision $2^{-j}$ at date $j$. Dates count requests, independently of laboratory time.
+
+For a task let $D(k,n)$ mean that resource level $n\ge1$ misses precision $k\ge1$. Require that a miss persists with greater precision or less resource, that some level works at each precision, and that misses have enumerable finite witnesses. Call the task hard if no total computable budget $b(k)$ avoids every miss. For a uniformly computable sequence of readings $x_n\uparrow x$ the condition is
+\[
+           x-x_n>2^{-k}\quad\Longleftrightarrow\quad
+                  (\exists m>n)\ x_m-x_n>2^{-k}.
+\]
+Equality is success. Reverse signs for decreasing readings. A working budget computes $x$ with one bit of slack. Conversely, given computable $x$, dovetail strict tests for error below tolerance. This recovers the usual modulus criterion, in the setting of Specker's examples \cite{Specker}. Solovay comparison relates approximation tails of left-c.e.\ reals \cite[Sec.~1.1]{BFMT}. Here we allow a planner to succeed on whichever of several different targets is cheapest.
+
+\begin{mainthm}[Finite choice]\label{choice}
+Fix a nonempty finite list of hard tasks as above. At each date a computable randomized planner halts almost surely and offers any finite list of tagged levels. A win means \emph{at least one} succeeds for its own task. For any computable endpoints $F(k)\ge k$, positive computable rational thresholds $\eta(j)$ and floor $K$, one can find $k\ge K$ with finite evidence that
+\[
+             \Pr(\text{any win at date }j)<\eta(j)
+                    \qquad(k\le j\le F(k)).
+\]
+Starts may be restricted to any given infinite computably enumerable set.
+\end{mainthm}
+\begin{proof}
+At each date enumerate disjoint terminal random-bit cylinders until their weight exceeds $1-\min(1,\eta(j))/2$. Almost-sure halting suffices. For each start $k$ compute the maximum quoted level $b_i(k)$ for each task across retained branches and all dates through $F(k)$, using 1 if absent.
+
+Begin with the allowable starts past the floor. For one task retain starts with a witnessed miss $D_i(k,b_i(k))$ by dovetailing. Infinitely many remain. Otherwise, above a fixed cutoff every input to this step would be safe for task $i$. On request $t$ enumerate the input set until a start $k\ge t$ past that cutoff appears. By monotonicity $b_i(k)$ would work at $t$, contradicting hardness. The cutoff is a finite constant in this contradiction.
+
+Repeat for each task. Output a surviving start with the trees and witnesses. Failure of the largest retained levels at the easiest precision forces all retained attempts to fail. Only the omitted mass can win.
+\end{proof}
+
+In particular $\eta(j)=\delta 2^{-j}$ makes the probability of even one win anywhere in the block less than $\delta$ by a union bound, regardless of dependence across dates. If one task is easy, always choose it. The proof relativizes, so for monotone readings an oracle permits a positive computable success floor at every date exactly when it computes at least one limit. For nonmonotone data one may instead demand settlement, with a miss witnessed by two readings beyond $n$ differing by more than $2^{-k}$. A budget then computes the limit. Related failures of effective convergence occur for ergodic averages \cite[Thm.~5.1]{AGT}.
+
+\subsection{The exact threshold for guesses}
+
+Put halting bits at binary places $2^i$, $i\ge1$. On dates $2^i$ through $2^{i+1}-1$ guess each possible prefix once, with zero tail. The true prefix has error below $2^{-(2^{i+1}-1)}$. Every $[k,4k]$ contains a whole such block.
+
+A forecast is a rational tagged by one of a fixed finite tuple of numbers in $[0,1]$. Success means some forecast is within $2^{-j}$ of its target. Let the computable cap $B(j)$ be a positive integer and $0<\eta(j)\le1$ a computable rational. For computable $F(k)\ge k$ put
+\[
+                  c_j=\lfloor B(j)/\eta(j)\rfloor,\qquad
+                  W(k)=\sum_{j=k}^{F(k)} c_j .
+\]
+\begin{mainthm}[Forecast threshold]\label{threshold}
+If $W$ is bounded on an infinite subsequence, every almost surely halting computable planner obeying the caps, for every tuple of noncomputable targets, has arbitrarily late blocks with success probability below $\eta(j)$ at every date. If $W(k)\to\infty$, there exist a schedule-dependent left-c.e.\ target of degree $0'$ and an almost surely halting computable randomized planner obeying the caps and having success probability at least $\eta(j)$ at some date $j$ in every block.
+\end{mainthm}
+\begin{proof}
+\emph{Bounded subsequence.}
+Suppose every sufficiently late block contains a date reaching threshold. Hardwire the cutoff and an integer $C$ with infinitely many $W(k)\le C$. Enumerate those late starts. At each relevant date truncate the planner tree leaving mass less than $\eta(j)/2$. Give each forecast its branch weight, totaling at most $B(j)$. With $d$ tags, reaching threshold implies that some tag has weight at least $\eta(j)/(2d)$ in its true closed interval. For each tag in sorted order select the entries crossing successive multiples of $\eta(j)/(4d)$ in cumulative weight. Every such heavy interval contains a selection, including with ties. There are at most $4dB(j)/\eta(j)$ selections over all tags, hence at most $8dC$ per chosen block.
+
+For each block take the union of the resulting closed coordinate strips of radii $2^{-j}$ in the unit cube. Their intersection over blocks is an effectively closed compact set containing the tuple. It lies in a finite union of coordinate planes. Indeed clip centers to the cube, pad the lists by repetitions and take a subsequence with fixed tags and converging centers. The widths tend to zero.
+
+Restrict the intersection to a rational closed box around the tuple missing all limiting planes that do not contain it. In a minimal remaining cover some point lies on just one necessary plane. A second rational closed box around that point avoids the others. The resulting nonempty compact set projects onto a singleton equal to one coordinate of the original tuple. Containment in a rational open slab is semidecidable by a finite cover of the cube using that slab and the enumerated exclusions. Searching arbitrarily thin slabs computes the coordinate, a contradiction. The rational choices are finite advice. This argument gives existence of bad blocks without the effective start search of Theorem~\ref{choice}.
+
+\emph{Diverging count.}
+Allocate $c_j$ consecutive slots to date $j$, numbering globally from zero. For halting times $t_e$ set
+\[
+ \begin{split}
+ p_i&=i+3+\max\big(\{0\}\cup\{t_e:e\le i,\ e\text{ halts}\}
+                            \cup\{F(a):W(a)<2^i\}\big),\\
+ x&=1-\sum_{i\ge1}2^{-p_i}.
+ \end{split}
+\]
+Each maximum is finite by divergence. Positions strictly increase and can be approximated from below. Subtract provisional terms through $M$ and an extra $2^{-M-3}$ for the rest, taking running maxima to approximate $x$ from below. Unbounded halting times give unboundedly many skipped places, and $1-x$ has infinitely many ones. Thus its binary digits are unambiguous and recover all $p_i$, which bound the first $i$ halting times. The enumerable lower cut gives the other reduction.
+
+At date $j$ put $H(j)=\max_{a\le j}F(a)$. For $i\le j$ compute provisional $\tilde p_i$ using halting times through $H(j)$ and all short-block starts through $H(j)$, counting their full endpoints. For slot $t$ forecast $1-\sum 2^{-\tilde p_i}$ over $i\le j$ with bit $i-1$ of $t$ set.
+
+Fix $[k,b]$ with $b=F(k)$ and put $d=\lfloor\log_2 W(k)\rfloor$. Consecutive slots in the block include every low-$d$ mask. Choose one including exactly the $i\le d$ with final $p_i\le b$. At its date $j$, $H(j)\ge b$, so each included position with $i\le j$ has stabilized. An unseen later contribution would force $p_i>b$. For $i>d$ this very block has $W(k)<2^i$, forcing even the provisional position beyond $b$. Indices $i>j$ cannot affect the first $j$ places. The two subtracted sums agree through place $j$ and their tails differ by at most $2^{-j}$, also for the empty mask. Choose a uniform subset of $B(j)$ slots at that date, as at every date. It includes the successful one with probability $B(j)/c_j\ge\eta(j)$. No growth modulus for $W$ is needed.
+\end{proof}
+
+\paragraph{The same physical rate.}
+For the target in the second case, $1+(1-x)/64$ is right-c.e.\ and lies in the interval of Theorem~\ref{pulse}. Apply this affine map to the forecasts. Their errors only shrink. On this very material the decreasing integer-time log readings obey Theorem~\ref{choice}. In every prescribed block the forecast reaches the required success probability at some date, even though any computable choice of observation times has common bad blocks. For example, take $F(k)=4k$ and $B(j)=\eta(j)=1$. One deterministic guess per date suffices. A successful guess need not identify itself.

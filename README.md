@@ -1,6 +1,6 @@
 # When a local cost makes decay rates computable
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.25118500) (all versions).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.25118500) (all versions); version 1.0.0: [10.5281/zenodo.25118501](https://doi.org/10.5281/zenodo.25118501).
 
 ## Abstract
 
@@ -63,6 +63,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *When a local cost makes decay rates computable*. Version 1.0.0. Zenodo. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *When a local cost makes decay rates computable*. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.25118501. [Citation metadata](CITATION.cff)
 
 The paper and documentation are licensed under CC BY 4.0. The build script `paper/build.py` is available under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)
